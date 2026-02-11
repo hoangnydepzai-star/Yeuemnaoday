@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>NGUYỄN HUY HOÀNG TOOL - VIP V2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: radial-gradient(circle at 0% 0%, #8B1E1E, #4A0A0A);
+            min-height: 100vh;
+            padding: 8px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* HIỆU ỨNG HOA - NHẸ NHÀNG */
+        .tet-floating {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .flower {
+            position: absolute;
+            color: rgba(255, 215, 0, 0.4);
+            font-size: 14px;
+            animation: flowerFall linear infinite;
+        }
+        
+        @keyframes flowerFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* LÌ XÌ - NHỎ GỌN */
+        .lixi {
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            width: 100px;
+            height: 36px;
+            background: linear-gradient(135deg, #FFD700, #FF8C00);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+            z-index: 100;
+            border: 1.5px solid #FFD700;
+        }
+        
+        .lixi i {
+            margin-right: 4px;
+            font-size: 14px;
+        }
+        
+        /* WATERMARK - NHỎ */
+        .watermark {
+            position: fixed;
+            bottom: 5px;
+            left: 5px;
+            color: rgba(255, 215, 0, 0.2);
+            font-size: 10px;
+            font-weight: bold;
+            z-index: 100;
+            pointer-events: none;
+            transform: rotate(-5deg);
+            padding: 3px 8px;
+            border: 1px dashed rgba(255,215,0,0.2);
+            border-radius: 20px;
+        }
+        
+        /* CONTAINER - RỘNG TỐI THIỂU 500px */
+        .container {
+            max-width: 1100px;
+            min-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 248, 235, 0.98);
+            border-radius: 25px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 10;
+            border: 3px solid #FFD700;
+        }
+        
+        @media (max-width: 550px) {
+            .container { min-width: 500px; padding: 15px; }
+            body { padding: 5px; overflow-x: auto; }
+        }
+        
+        /* VERSION BADGE - NHỎ */
+        .version-badge {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: radial-gradient(circle, #FFD700, #FF4500);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 900;
+            border: 2px solid white;
+            box-shadow: 0 3px 0 #8B0000;
+            transform: rotate(-8deg);
+            z-index: 200;
+        }
+        
+        /* HEADER - SIÊU GỌN */
+        .tet-header {
+            text-align: center;
+            margin-bottom: 18px;
+            background: linear-gradient(165deg, #FFF9E6, #FFE4B5);
+            padding: 12px;
+            border-radius: 30px;
+            border: 3px solid #FFD700;
+        }
+        
+        .tet-title {
+            font-size: 24px;
+            color: #C41E1E;
+            text-shadow: 2px 2px 0 #FFD700;
+            margin-bottom: 5px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        .vip-badge-super {
+            display: inline-block;
+            background: linear-gradient(45deg, #FFD700, #FF8C00);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 900;
+            margin: 5px 0;
+            border: 2px solid white;
+            text-shadow: 1px 1px 0 #8B0000;
+        }
+        
+        .owner-signature-super {
+            font-size: 14px;
+            color: #FFD700;
+            font-weight: bold;
+            margin-top: 6px;
+            padding: 5px 12px;
+            background: #8B1E1E;
+            display: inline-block;
+            border-radius: 25px;
+            border: 2px solid #FFD700;
+            text-shadow: 1px 1px 0 #4A0A0A;
+        }
+        
+        .tet-decoration span {
+            font-size: 18px;
+            margin: 0 3px;
+        }
+        
+        /* GRID CHÍNH - 500px TỐI THIỂU */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        
+        @media (max-width: 900px) {
+            .main-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* INPUT PANEL - GỌN */
+        .input-panel {
+            background: linear-gradient(145deg, #FFF8E7, #FFEBCD);
+            border-radius: 25px;
+            padding: 18px;
+            border: 3px solid #FFB6C1;
+            box-shadow: 0 10px 20px rgba(139,30,30,0.2);
+        }
+        
+        .panel-title {
+            font-size: 18px;
+            color: #C41E1E;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 3px solid #FFD700;
+            padding-bottom: 10px;
+        }
+        
+        .panel-title i {
+            font-size: 20px;
+        }
+        
+        /* NÚT BẤM - NHỎ GỌN */
+        .history-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .history-btn {
+            padding: 12px 5px;
+            border: none;
+            border-radius: 15px;
+            font-size: 22px;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+        }
+        
+        .history-btn span {
+            font-size: 11px !important;
+            margin-top: 2px;
+        }
+        
+        .btn-banker { background: radial-gradient(#FF6B6B, #8B1E1E); }
+        .btn-player { background: radial-gradient(#6B9BFF, #1E4C8B); }
+        .btn-tie { background: radial-gradient(#6BFF6B, #2E8B57); }
+        
+        /* LỊCH SỬ - GỌN */
+        .history-display {
+            background: rgba(255,215,0,0.05);
+            border-radius: 18px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .history-label {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .history-entries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 50px;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            border: 2px solid #FFD700;
+        }
+        
+        .history-tag {
+            padding: 5px 12px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+        }
+        
+        /* CONTROL BUTTONS - NHỎ */
+        .control-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: white;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+        }
+        
+        .btn-undo { background: #FFA07A; }
+        .btn-clear { background: #B0C4DE; }
+        .btn-analyze { background: linear-gradient(135deg, #FFD700, #FF8C00); }
+        
+        /* QUICK PANEL - NHỎ */
+        .quick-panel-super {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 18px;
+            border: 2px solid #FFD700;
+        }
+        
+        .quick-panel-super p {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .quick-buttons-super {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .quick-btn-super {
+            flex: 1;
+            padding: 8px 5px;
+            font-size: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        
+        /* RESULT PANEL - NHỎ */
+        .result-panel {
+            background: linear-gradient(145deg, #FFFAF0, #FFF0D5);
+            border-radius: 25px;
+            padding: 18px;
+            border: 3px solid #FFD700;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+        }
+        
+        /* PREDICTION CARDS - NHỎ */
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        
+        .prediction-card-super {
+            background: white;
+            border-radius: 18px;
+            padding: 12px 5px;
+            text-align: center;
+            border: 2px solid #FFB6C1;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+        
+        .prediction-card-super.active {
+            border-color: #FFD700;
+            background: linear-gradient(145deg, #FFE7BA, #FFDAB9);
+            transform: scale(1.02);
+            border-width: 3px;
+        }
+        
+        .card-label-super {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            gap: 5px;
+        }
+        
+        .card-label-super i {
+            font-size: 14px;
+        }
+        
+        .card-probability-super {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        
+        .trend-text-super {
+            font-size: 11px !important;
+            padding: 4px;
+            border-radius: 12px;
+        }
+        
+        /* CONFIDENCE METER - NHỎ */
+        .confidence-meter-super {
+            padding: 15px;
+            margin-bottom: 18px;
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            background: #FFF5E6;
+        }
+        
+        .confidence-header-super {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .confidence-bar-super {
+            height: 22px;
+            background: #2C0606;
+            border-radius: 15px;
+            border: 2px solid #FFD700;
+            overflow: hidden;
+        }
+        
+        .confidence-fill-super {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FF8C00);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        #confidencePercent {
+            font-size: 24px !important;
+            color: #FF4500;
+        }
+        
+        /* VIP ANALYSIS - NHỎ */
+        .vip-analysis-super {
+            background: linear-gradient(145deg, #8B1E1E, #C41E1E);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 18px;
+            border: 3px solid #FFD700;
+        }
+        
+        .vip-title-super {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FFD700;
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 900;
+            text-shadow: 1px 1px 0 #8B0000;
+        }
+        
+        .vip-title-super i {
+            font-size: 20px;
+        }
+        
+        .vip-message-super {
+            font-size: 13px;
+            line-height: 1.5;
+            color: white;
+            text-shadow: 1px 1px 0 #8B0000;
+            background: rgba(0,0,0,0.2);
+            padding: 12px;
+            border-radius: 15px;
+        }
+        
+        /* BREAK ADVICE - NHỎ */
+        .break-advice-super {
+            padding: 15px;
+            margin-bottom: 18px;
+            border: 3px solid #FF4500;
+            border-radius: 20px;
+            background: #FFF0D5;
+        }
+        
+        .break-title-super {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #FF1493;
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+        
+        .break-text-super {
+            font-size: 14px;
+            color: #8B0000;
+            font-weight: bold;
+            background: rgba(255,255,255,0.8);
+            padding: 10px;
+            border-radius: 15px;
+        }
+        
+        /* STATISTICS - NHỎ */
+        .statistics-section-super {
+            padding: 15px;
+            border-radius: 20px;
+            background: rgba(255,215,0,0.1);
+            border: 2px solid #FFD700;
+        }
+        
+        .statistics-section-super h3 {
+            font-size: 16px !important;
+            margin-bottom: 12px !important;
+        }
+        
+        .stat-grid-super {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .stat-item-super {
+            text-align: center;
+            background: white;
+            padding: 10px 5px;
+            border-radius: 15px;
+            box-shadow: 0 3px 0 #FFD700;
+        }
+        
+        .stat-value-super {
+            font-size: 24px;
+            font-weight: 900;
+            color: #C41E1E;
+            text-shadow: 1px 1px 0 #FFD700;
+        }
+        
+        .stat-label-super {
+            font-size: 11px;
+            color: #8B4513;
+            font-weight: bold;
+        }
+        
+        /* HISTORY BOX - NHỎ */
+        .history-box-super {
+            margin-top: 15px;
+            padding: 12px;
+            background: white;
+            border-radius: 18px;
+            border: 2px solid #FFD700;
+        }
+        
+        .history-box-super p {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .history-item-super {
+            padding: 6px 10px;
+            margin-bottom: 5px;
+            background: rgba(255,215,0,0.05);
+            border-radius: 12px;
+            border-left: 4px solid #FFD700;
+            font-size: 11px;
+        }
+        
+        /* STREAK/CHOP ANALYSIS - NHỎ */
+        #streakAnalysis, #chopAnalysis {
+            font-size: 16px !important;
+        }
+        
+        #streakAnalysis span, #chopAnalysis span {
+            font-size: 11px !important;
+        }
+        
+        /* FOOTER - NHỎ */
+        footer {
+            margin-top: 25px;
+            padding: 18px;
+            background: linear-gradient(145deg, #FFD700, #FF8C00);
+            border-radius: 40px 40px 20px 20px;
+            color: white;
+            border: 4px solid white;
+            box-shadow: 0 8px 0 #8B0000;
+        }
+        
+        .tet-wishes-super {
+            font-size: 16px !important;
+            font-weight: 900;
+            text-shadow: 1px 1px 0 #8B0000;
+        }
+        
+        .tool-signature-super {
+            font-size: 18px !important;
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 2px 2px 0 #8B0000;
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+        
+        footer p {
+            font-size: 11px !important;
+            margin: 5px 0 !important;
+        }
+        
+        /* RESPONSIVE - GIỮ NGUYÊN 500px */
+        @media (max-width: 550px) {
+            .container { min-width: 500px; }
+            .tet-title { font-size: 22px; }
+            .prediction-grid { gap: 6px; }
+            .card-probability-super { font-size: 24px; }
+            .quick-buttons-super { flex-wrap: wrap; }
+            .quick-btn-super { flex: 1 0 calc(50% - 3px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="tet-floating" id="floatingFlowers"></div>
+    
+    <div class="lixi">
+        <i class="fas fa-crown"></i> HOÀNG TOOL V2
+    </div>
+    
+    <div class="watermark">
+        <i class="fas fa-code-branch"></i> NGUYỄN HUY HOÀNG • VIP V2
+    </div>
+    
+    <div class="container">
+        <div style="position: relative;">
+            <div class="version-badge">
+                <i class="fas fa-star"></i> VIP V2
+            </div>
+        </div>
+        
+        <!-- HEADER SIÊU GỌN -->
+        <div class="tet-header">
+            <div class="tet-decoration">
+                <span>🐉</span>
+                <span>🎋</span>
+                <span>🧧</span>
+            </div>
+            <h1 class="tet-title">NGUYỄN HUY HOÀNG</h1>
+            <div class="vip-badge-super">
+                <i class="fas fa-diamond"></i> AI VIP V2 - TẾT 2026
+            </div>
+            <div class="owner-signature-super">
+                <i class="fas fa-crown"></i> CHỦ TỊCH AI
+            </div>
+        </div>
+        
+        <!-- MAIN GRID -->
+        <div class="main-grid">
+            <!-- INPUT PANEL -->
+            <div class="input-panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-robot"></i> NHẬP DỮ LIỆU
+                </h2>
+                
+                <div class="history-buttons">
+                    <button class="history-btn btn-banker" id="btnBanker">
+                        B <span>BANKER</span>
+                    </button>
+                    <button class="history-btn btn-player" id="btnPlayer">
+                        P <span>PLAYER</span>
+                    </button>
+                    <button class="history-btn btn-tie" id="btnTie">
+                        T <span>TIE</span>
+                    </button>
+                </div>
+                
+                <div class="history-display">
+                    <div class="history-label">
+                        <i class="fas fa-list"></i> LỊCH SỬ (CLICK ĐỂ XÓA)
+                    </div>
+                    <div class="history-entries" id="historyEntries" onclick="removeLastEntry()"></div>
+                </div>
+                
+                <div class="control-buttons">
+                    <button class="control-btn btn-undo" id="btnUndo">
+                        <i class="fas fa-undo-alt"></i> UNDO
+                    </button>
+                    <button class="control-btn btn-clear" id="btnClear">
+                        <i class="fas fa-trash-alt"></i> CLEAR
+                    </button>
+                    <button class="control-btn btn-analyze" id="btnAnalyze">
+                        <i class="fas fa-microchip"></i> AI PHÂN TÍCH
+                    </button>
+                </div>
+                
+                <!-- NHẬP NHANH -->
+                <div class="quick-panel-super">
+                    <p><i class="fas fa-bolt"></i> NHẬP NHANH CẦU</p>
+                    <div class="quick-buttons-super">
+                        <button id="quickPattern1" class="quick-btn-super" style="background: #8B1E1E;">
+                            <i class="fas fa-chart-line"></i> B-B-B
+                        </button>
+                        <button id="quickPattern2" class="quick-btn-super" style="background: #1E4C8B;">
+                            <i class="fas fa-chart-line"></i> P-P-P
+                        </button>
+                        <button id="quickPattern3" class="quick-btn-super" style="background: #2E8B57;">
+                            <i class="fas fa-random"></i> ĐẢO
+                        </button>
+                    </div>
+                    <div style="display: flex; gap: 6px; margin-top: 6px;">
+                        <button id="quickPattern4" class="quick-btn-super" style="background: #FF4500; flex: 1;">
+                            B-B-P
+                        </button>
+                        <button id="quickPattern5" class="quick-btn-super" style="background: #FF1493; flex: 1;">
+                            P-P-B
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RESULT PANEL -->
+            <div class="result-panel">
+                <h2 class="panel-title">
+                    <i class="fas fa-brain"></i> DỰ ĐOÁN VIP V2
+                </h2>
+                
+                <!-- PREDICTION CARDS -->
+                <div class="prediction-grid">
+                    <div class="prediction-card-super" id="cardBanker">
+                        <div class="card-label-super" style="color: #C41E1E;">
+                            <i class="fas fa-building"></i> B
+                        </div>
+                        <div class="card-probability-super" style="color: #C41E1E;" id="probBanker">0%</div>
+                        <div class="trend-text-super" id="bankerTrend" style="color: #C41E1E;">📊</div>
+                    </div>
+                    <div class="prediction-card-super" id="cardPlayer">
+                        <div class="card-label-super" style="color: #1E4C8B;">
+                            <i class="fas fa-user"></i> P
+                        </div>
+                        <div class="card-probability-super" style="color: #1E4C8B;" id="probPlayer">0%</div>
+                        <div class="trend-text-super" id="playerTrend" style="color: #1E4C8B;">📊</div>
+                    </div>
+                    <div class="prediction-card-super" id="cardTie">
+                        <div class="card-label-super" style="color: #2E8B57;">
+                            <i class="fas fa-handshake"></i> T
+                        </div>
+                        <div class="card-probability-super" style="color: #2E8B57;" id="probTie">0%</div>
+                        <div class="trend-text-super" id="tieTrend" style="color: #2E8B57;">📊</div>
+                    </div>
+                </div>
+                
+                <!-- CONFIDENCE METER -->
+                <div class="confidence-meter-super">
+                    <div class="confidence-header-super">
+                        <span><i class="fas fa-shield-alt"></i> ĐỘ TIN CẬY</span>
+                        <span id="confidencePercent">0%</span>
+                    </div>
+                    <div class="confidence-bar-super">
+                        <div class="confidence-fill-super" id="confidenceFill"></div>
+                    </div>
+                </div>
+                
+                <!-- VIP ANALYSIS -->
+                <div class="vip-analysis-super" id="vipAnalysis">
+                    <div class="vip-title-super">
+                        <i class="fas fa-microchip"></i>
+                        <span>AI HOÀNG TOOL V2</span>
+                    </div>
+                    <div class="vip-message-super" id="vipMessage">
+                        🤖 NHẬP LỊCH SỬ ĐỂ DỰ ĐOÁN
+                    </div>
+                </div>
+                
+                <!-- BREAK ADVICE -->
+                <div class="break-advice-super" id="breakAdvice">
+                    <div class="break-title-super">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>BẺ CẦU VIP</span>
+                    </div>
+                    <div class="break-text-super" id="breakText">
+                        NHẬP DỮ LIỆU ĐỂ PHÂN TÍCH
+                    </div>
+                </div>
+                
+                <!-- STATISTICS -->
+                <div class="statistics-section-super">
+                    <h3 style="color: #C41E1E;">
+                        <i class="fas fa-chart-pie"></i> THỐNG KÊ AI
+                    </h3>
+                    <div class="stat-grid-super">
+                        <div class="stat-item-super">
+                            <div class="stat-value-super" id="statBias">0.0</div>
+                            <div class="stat-label-super">ĐỘ LỆCH</div>
+                        </div>
+                        <div class="stat-item-super">
+                            <div class="stat-value-super" id="statTrend">-</div>
+                            <div class="stat-label-super">XU HƯỚNG</div>
+                        </div>
+                        <div class="stat-item-super">
+                            <div class="stat-value-super" id="statConfidence">0</div>
+                            <div class="stat-label-super">TIN CẬY</div>
+                        </div>
+                    </div>
+                    
+                    <!-- PHÂN TÍCH CẦU DÀI/ĐẢO -->
+                    <div style="margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div style="background: rgba(255,215,0,0.15); padding: 10px; border-radius: 15px;">
+                            <span style="color: #C41E1E; font-weight: bold; font-size: 12px;">📊 CẦU DÀI:</span>
+                            <span id="streakAnalysis" style="display: block; font-size: 18px; font-weight: 900; color: #8B0000;">0</span>
+                        </div>
+                        <div style="background: rgba(255,215,0,0.15); padding: 10px; border-radius: 15px;">
+                            <span style="color: #C41E1E; font-weight: bold; font-size: 12px;">🔄 CẦU ĐẢO:</span>
+                            <span id="chopAnalysis" style="display: block; font-size: 18px; font-weight: 900; color: #8B0000;">0%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- LỊCH SỬ DỰ ĐOÁN -->
+                    <div class="history-box-super">
+                        <p><i class="fas fa-clock-rotate-left"></i> LỊCH SỬ DỰ ĐOÁN</p>
+                        <div id="predictionHistorySuper"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <footer>
+            <div class="tet-wishes-super">
+                🧧 CHÚC MỪNG NĂM MỚI 2026 🧧
+            </div>
+            <div class="tool-signature-super">
+                NGUYỄN HUY HOÀNG • VIP V2
+            </div>
+            <p>© 2026 - BẢN QUYỀN TRÍ TUỆ NHÂN TẠO</p>
+        </footer>
+    </div>
+
+    <script>
+        // =============================================
+        // NGUYỄN HUY HOÀNG TOOL - VIP V2 - SIÊU NHỎ GỌN
+        // ĐỘ RỘNG TỐI THIỂU: 500px
+        // =============================================
+
+        // TẠO HIỆU ỨNG HOA
+        function createTetFlowers() {
+            const container = document.getElementById('floatingFlowers');
+            const flowers = ['🌸', '🌺', '🧧', '🎋'];
+            for (let i = 0; i < 15; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = `${Math.random() * 100}%`;
+                flower.style.animationDuration = `${Math.random() * 12 + 10}s`;
+                flower.style.fontSize = `${Math.random() * 12 + 12}px`;
+                container.appendChild(flower);
+            }
+        }
+
+        // =============================================
+        // THUẬT TOÁN AI VIP V2 - PHÂN TÍCH CẦU DÀI/ĐẢO
+        // =============================================
+        class AIVipV2 {
+            constructor() {
+                this.predictionHistory = [];
+            }
+
+            // PHÂN TÍCH CẦU DÀI
+            analyzeStreak(results) {
+                let current = 1, max = 1, type = results[0];
+                let streak3 = 0, streak4 = 0;
+                
+                for (let i = 1; i < results.length; i++) {
+                    if (results[i] === results[i-1]) {
+                        current++;
+                        if (current > max) { max = current; type = results[i]; }
+                    } else {
+                        if (current >= 3) streak3++;
+                        if (current >= 4) streak4++;
+                        current = 1;
+                    }
+                }
+                if (current >= 3) streak3++;
+                if (current >= 4) streak4++;
+                
+                return { max, type, current, streak3, streak4 };
+            }
+
+            // PHÂN TÍCH CẦU ĐẢO
+            analyzeChop(results) {
+                let chop = 0, alt = 0;
+                for (let i = 1; i < results.length; i++) if (results[i] !== results[i-1]) chop++;
+                for (let i = 2; i < results.length; i++) if (results[i] !== results[i-1] && results[i-1] !== results[i-2]) alt++;
+                
+                const chopRatio = results.length > 1 ? (chop / (results.length - 1)) * 100 : 0;
+                const altRatio = results.length > 2 ? (alt / (results.length - 2)) * 100 : 0;
+                
+                return { chop: Math.round(chopRatio), alt: Math.round(altRatio) };
+            }
+
+            // THUẬT TOÁN CHÍNH
+            analyzeSequence(history) {
+                if (history.length === 0) return null;
+                
+                const results = history.map(h => h.result);
+                const total = history.length;
+                
+                // ĐẾM
+                const banker = results.filter(r => r === 'B').length;
+                const player = results.filter(r => r === 'P').length;
+                const tie = results.filter(r => r === 'T').length;
+                
+                // PHÂN TÍCH
+                const streak = this.analyzeStreak(results);
+                const chop = this.analyzeChop(results);
+                
+                // 10 VÁN GẦN
+                const recent = results.slice(-10);
+                const recentB = recent.filter(r => r === 'B').length;
+                const recentP = recent.filter(r => r === 'P').length;
+                
+                // CHẤM ĐIỂM
+                let bScore = 60 + (banker / total) * 25 + (recentB / (recent.length || 1)) * 30;
+                let pScore = 60 + (player / total) * 25 + (recentP / (recent.length || 1)) * 30;
+                let tScore = (tie / total) * 30;
+                
+                // CẦU DÀI
+                if (streak.current >= 3) {
+                    if (streak.type === 'B') bScore += streak.current * 5;
+                    else pScore += streak.current * 5;
+                }
+                
+                // CẦU ĐẢO
+                if (chop.chop > 60) {
+                    const last = results[results.length - 1];
+                    if (last === 'B') pScore += 20;
+                    else bScore += 20;
+                }
+                
+                // CHUẨN HÓA
+                const totalScore = bScore + pScore + tScore;
+                bScore = Math.round((bScore / totalScore) * 100);
+                pScore = Math.round((pScore / totalScore) * 100);
+                tScore = 100 - bScore - pScore;
+                if (tScore < 0) tScore = 1;
+                if (bScore + pScore + tScore !== 100) {
+                    if (bScore > pScore) bScore += (100 - bScore - pScore - tScore);
+                    else pScore += (100 - bScore - pScore - tScore);
+                }
+                
+                // ĐỘ TIN CẬY
+                let conf = 30 + Math.min(total * 2.5, 25);
+                const maxProb = Math.max(bScore, pScore, tScore);
+                if (maxProb > 70) conf += 15;
+                if (streak.current >= 4) conf += 10;
+                if (chop.chop > 70) conf += 10;
+                conf = Math.min(98, Math.round(conf));
+                
+                // DỰ ĐOÁN
+                let pred = 'B';
+                let reason = '';
+                if (bScore > pScore && bScore > tScore) { pred = 'B'; reason = 'BANKER ÁP ĐẢO'; }
+                else if (pScore > bScore && pScore > tScore) { pred = 'P'; reason = 'PLAYER DẪN ĐẦU'; }
+                else if (tScore > 20) { pred = 'T'; reason = 'KHẢ NĂNG HÒA'; }
+                else if (streak.current >= 4) { pred = streak.type; reason = `CẦU DÀI ${streak.current} VÁN`; }
+                else if (chop.chop > 65) { 
+                    const last = results[results.length - 1];
+                    pred = last === 'B' ? 'P' : 'B'; 
+                    reason = `CẦU ĐẢO ${chop.chop}%`; 
+                }
+                else { pred = bScore >= pScore ? 'B' : 'P'; reason = 'CÂN BẰNG'; }
+                
+                // LƯU LỊCH SỬ
+                this.predictionHistory.push({
+                    time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+                    pred: pred,
+                    conf: conf,
+                    reason: reason
+                });
+                if (this.predictionHistory.length > 5) this.predictionHistory.shift();
+                
+                return {
+                    bankerProb: bScore,
+                    playerProb: pScore,
+                    tieProb: tScore,
+                    prediction: pred,
+                    reason: reason,
+                    confidence: conf,
+                    bias: (Math.abs(bScore - pScore) / 8).toFixed(1),
+                    trend: bScore > pScore + 8 ? '🔥 BANKER' : pScore > bScore + 8 ? '🔥 PLAYER' : '⚖️ CÂN BẰNG',
+                    currentStreak: streak.current,
+                    streakType: streak.type,
+                    streak3: streak.streak3,
+                    streak4: streak.streak4,
+                    chopRatio: chop.chop,
+                    altRatio: chop.alt
+                };
+            }
+            
+            // BẺ CẦU
+            getBreakAdvice(analysis, history) {
+                if (!analysis || history.length < 4) {
+                    return { message: '⚠️ CẦN ÍT NHẤT 4 VÁN' };
+                }
+                const results = history.map(h => h.result);
+                const last = results[results.length - 1];
+                
+                if (analysis.currentStreak >= 5) return { message: `🚨🚨 CẦU ${analysis.streakType} DÀI ${analysis.currentStreak} VÁN! BẺ SANG ${analysis.streakType === 'B' ? 'P' : 'B'} NGAY!` };
+                if (analysis.currentStreak === 4) return { message: `⚠️ CẦU ${analysis.streakType} 4 VÁN - BẺ SANG ${analysis.streakType === 'B' ? 'P' : 'B'}` };
+                if (analysis.chopRatio > 75) return { message: `🔄 CẦU ĐẢO ${analysis.chopRatio}% - BẺ SANG ${last === 'B' ? 'P' : 'B'}` };
+                if (analysis.confidence < 50) return { message: `⚠️ ĐỘ TIN CẬY THẤP (${analysis.confidence}%) - NÊN BẺ` };
+                return { message: `✅ THEO ${analysis.prediction} (ĐTC: ${analysis.confidence}%)` };
+            }
+        }
+
+        // QUẢN LÝ LỊCH SỬ
+        class HistoryManager {
+            constructor() {
+                this.history = [];
+            }
+            addResult(r) {
+                const map = { 
+                    'B': { color: '#C41E1E', icon: 'fa-building' },
+                    'P': { color: '#1E4C8B', icon: 'fa-user' },
+                    'T': { color: '#2E8B57', icon: 'fa-handshake' }
+                };
+                this.history.push({ result: r, data: map[r] });
+                if (this.history.length > 20) this.history.shift();
+                this.render();
+            }
+            undo() { this.history.pop(); this.render(); }
+            clear() { this.history = []; this.render(); }
+            removeLast() { this.undo(); }
+            render() {
+                const container = document.getElementById('historyEntries');
+                container.innerHTML = '';
+                this.history.slice().reverse().forEach(item => {
+                    const tag = document.createElement('div');
+                    tag.className = 'history-tag';
+                    tag.style.background = item.data.color;
+                    tag.innerHTML = `<i class="fas ${item.data.icon}"></i> ${item.result}`;
+                    container.appendChild(tag);
+                });
+            }
+            getHistory() { return this.history; }
+            addMultiple(arr) { arr.forEach(r => this.addResult(r)); }
+        }
+
+        // KHỞI TẠO
+        const historyManager = new HistoryManager();
+        const analyzer = new AIVipV2();
+        
+        // DOM
+        const btnBanker = document.getElementById('btnBanker');
+        const btnPlayer = document.getElementById('btnPlayer');
+        const btnTie = document.getElementById('btnTie');
+        const btnUndo = document.getElementById('btnUndo');
+        const btnClear = document.getElementById('btnClear');
+        const btnAnalyze = document.getElementById('btnAnalyze');
+        
+        // NHẬP NHANH
+        document.getElementById('quickPattern1').onclick = () => { historyManager.addMultiple(['B','B','B']); analyzeAndUpdate(); };
+        document.getElementById('quickPattern2').onclick = () => { historyManager.addMultiple(['P','P','P']); analyzeAndUpdate(); };
+        document.getElementById('quickPattern3').onclick = () => { historyManager.addMultiple(['B','P','B','P','B','P']); analyzeAndUpdate(); };
+        document.getElementById('quickPattern4').onclick = () => { historyManager.addMultiple(['B','B','P']); analyzeAndUpdate(); };
+        document.getElementById('quickPattern5').onclick = () => { historyManager.addMultiple(['P','P','B']); analyzeAndUpdate(); };
+        
+        window.removeLastEntry = function() { historyManager.removeLast(); analyzeAndUpdate(); };
+        
+        // CẬP NHẬT UI
+        function analyzeAndUpdate() {
+            const history = historyManager.getHistory();
+            
+            if (history.length === 0) {
+                document.getElementById('probBanker').textContent = '0%';
+                document.getElementById('probPlayer').textContent = '0%';
+                document.getElementById('probTie').textContent = '0%';
+                document.getElementById('confidencePercent').textContent = '0%';
+                document.getElementById('confidenceFill').style.width = '0%';
+                document.getElementById('vipMessage').innerHTML = '🤖 NHẬP LỊCH SỬ ĐỂ DỰ ĐOÁN';
+                document.getElementById('breakText').innerHTML = 'NHẬP DỮ LIỆU ĐỂ PHÂN TÍCH';
+                document.getElementById('statBias').textContent = '0.0';
+                document.getElementById('statTrend').textContent = '-';
+                document.getElementById('statConfidence').textContent = '0';
+                document.getElementById('streakAnalysis').innerHTML = '0';
+                document.getElementById('chopAnalysis').innerHTML = '0%';
+                document.getElementById('predictionHistorySuper').innerHTML = '<div class="history-item-super">Chưa có dữ liệu</div>';
+                return;
+            }
+            
+            const analysis = analyzer.analyzeSequence(history);
+            if (!analysis) return;
+            
+            // CẬP NHẬT TỶ LỆ
+            document.getElementById('probBanker').textContent = `${analysis.bankerProb}%`;
+            document.getElementById('probPlayer').textContent = `${analysis.playerProb}%`;
+            document.getElementById('probTie').textContent = `${analysis.tieProb}%`;
+            
+            // TREND
+            document.getElementById('bankerTrend').innerHTML = analysis.bankerProb > 65 ? '🔥🔥 NÓNG' : analysis.bankerProb > 55 ? '📈 LÊN' : '📊';
+            document.getElementById('playerTrend').innerHTML = analysis.playerProb > 65 ? '🔥🔥 NÓNG' : analysis.playerProb > 55 ? '📈 LÊN' : '📊';
+            document.getElementById('tieTrend').innerHTML = analysis.tieProb > 20 ? '⚠️⚠️' : analysis.tieProb > 12 ? '⚠️' : '📊';
+            
+            // ĐỘ TIN CẬY
+            document.getElementById('confidencePercent').textContent = `${analysis.confidence}%`;
+            document.getElementById('confidenceFill').style.width = `${analysis.confidence}%`;
+            
+            // HIGHLIGHT
+            document.getElementById('cardBanker').classList.remove('active');
+            document.getElementById('cardPlayer').classList.remove('active');
+            document.getElementById('cardTie').classList.remove('active');
+            if (analysis.prediction === 'B') document.getElementById('cardBanker').classList.add('active');
+            else if (analysis.prediction === 'P') document.getElementById('cardPlayer').classList.add('active');
+            else document.getElementById('cardTie').classList.add('active');
+            
+            // VIP MESSAGE
+            document.getElementById('vipMessage').innerHTML = `
+                <span style="font-size: 18px; color: #FFD700;">🎯 DỰ ĐOÁN: ${analysis.prediction}</span><br>
+                📊 B:${analysis.bankerProb}% | P:${analysis.playerProb}% | T:${analysis.tieProb}%<br>
+                🧠 ${analysis.reason} | ĐTC: ${analysis.confidence}%
+            `;
+            
+            // BẺ CẦU
+            const advice = analyzer.getBreakAdvice(analysis, history);
+            document.getElementById('breakText').innerHTML = advice.message;
+            
+            // THỐNG KÊ
+            document.getElementById('statBias').textContent = analysis.bias;
+            document.getElementById('statTrend').textContent = analysis.trend;
+            document.getElementById('statConfidence').textContent = analysis.confidence;
+            
+            // CẦU DÀI/ĐẢO
+            document.getElementById('streakAnalysis').innerHTML = `
+                <span style="font-size: 20px;">${analysis.currentStreak} (${analysis.streakType})</span><br>
+                <span style="font-size: 10px;">Cầu3:${analysis.streak3} | Cầu4:${analysis.streak4}</span>
+            `;
+            document.getElementById('chopAnalysis').innerHTML = `
+                <span style="font-size: 20px;">${analysis.chopRatio}%</span><br>
+                <span style="font-size: 10px;">Đảo nhịp: ${analysis.altRatio}%</span>
+            `;
+            
+            // LỊCH SỬ DỰ ĐOÁN
+            let historyHtml = '';
+            analyzer.predictionHistory.slice().reverse().forEach(p => {
+                historyHtml += `
+                    <div class="history-item-super">
+                        🕐 ${p.time} | <strong style="color: ${p.pred === 'B' ? '#C41E1E' : p.pred === 'P' ? '#1E4C8B' : '#2E8B57'};">${p.pred}</strong> | ${p.conf}% | ${p.reason}
+                    </div>
+                `;
+            });
+            document.getElementById('predictionHistorySuper').innerHTML = historyHtml || '<div class="history-item-super">Chưa có dữ liệu</div>';
+        }
+
+        // EVENT LISTENERS
+        btnBanker.addEventListener('click', () => { historyManager.addResult('B'); analyzeAndUpdate(); });
+        btnPlayer.addEventListener('click', () => { historyManager.addResult('P'); analyzeAndUpdate(); });
+        btnTie.addEventListener('click', () => { historyManager.addResult('T'); analyzeAndUpdate(); });
+        btnUndo.addEventListener('click', () => { historyManager.undo(); analyzeAndUpdate(); });
+        btnClear.addEventListener('click', () => { historyManager.clear(); analyzeAndUpdate(); });
+        btnAnalyze.addEventListener('click', analyzeAndUpdate);
+
+        // KHỞI TẠO
+        document.addEventListener('DOMContentLoaded', () => {
+            createTetFlowers();
+            historyManager.addMultiple(['B', 'P', 'B', 'P', 'B', 'P', 'B', 'B', 'P', 'B']);
+            analyzeAndUpdate();
+        });
+    </script>
+</body>
+</html>
